@@ -795,8 +795,9 @@
       ? `<div class="p1-photo-wrap"><img src="${q.image}" alt="Part 1 Photo Q${q.qNum}" /></div>`
       : '';
 
+    const expStatusCls = chosen ? (chosen === q.answer ? 'correct' : 'wrong') : '';
     const expHtml = isRevealed
-      ? `<div class="exp-panel">
+      ? `<div class="exp-panel ${expStatusCls}">
            <div class="exp-panel-title">💡 正確答案：(${q.answer}) ${chosen ? (chosen === q.answer ? '✅ 答對了！' : `❌ 你選 (${chosen})`) : '⚪ 未作答'}</div>
            ${escapeHtml(q.explanation)}
          </div>`
