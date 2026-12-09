@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多益 TOEIC 800 題線上刷題系統</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <button id="btn-home" class="brand-btn" title="回首頁">
+        <span class="brand-icon">🎯</span>
+        <span class="brand-text">TOEIC 800 線上刷題</span>
+      </button>
+    </div>
+    <div class="nav-right">
+      <button id="btn-mistakes" class="nav-pill">
+        <span>📕 錯題本</span>
+        <span id="badge-mistakes" class="badge">0</span>
+      </button>
+      <button id="btn-bookmarks" class="nav-pill">
+        <span>⭐ 收藏夾</span>
+        <span id="badge-bookmarks" class="badge">0</span>
+      </button>
+      <button id="btn-theme" class="nav-icon-btn" title="切換深色/淺色模式">🌙</button>
+      <button id="btn-reset" class="nav-icon-btn danger" title="重置所有作答紀錄">🗑️</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main id="app-root">
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <h1>多益 TOEIC 完整 800 題線上刷題系統</h1>
+          <p>收錄第 1～4 回完整試題：聽力 400 題（含原音音檔與高畫質圖表）＋ 閱讀 400 題（含雙語翻譯與詳解）</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="stat-answered">0 / 800</div>
+            <div class="stat-label">已刷題數</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-accuracy">0%</div>
+            <div class="stat-label">總正確率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-listening-acc">--</div>
+            <div class="stat-label">聽力正確率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-reading-acc">--</div>
+            <div class="stat-label">閱讀正確率</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-bar">
+        <span class="mode-label">選擇作答模式：</span>
+        <div class="mode-toggle" role="group">
+          <button id="mode-practice" class="mode-btn active" data-mode="practice">
+            💡 即時練習模式 <small>(點擊即看翻譯與解析)</small>
+          </button>
+          <button id="mode-exam" class="mode-btn" data-mode="exam">
+            ⏱️ 模擬測驗模式 <small>(計時作答，交卷後批改)</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Tests Grid -->
+      <h2 class="section-title">📚 依回數刷題 (第 1 ～ 4 回)</h2>
+      <div class="tests-grid" id="tests-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Part-by-Part Cross-Test Practice -->
+      <h2 class="section-title">🎯 依題型專項訓練 (跨 4 回題庫)</h2>
+      <div class="parts-grid" id="parts-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="view">
+      <!-- Quiz Top Control Bar -->
+      <div class="quiz-topbar">
+        <div class="quiz-top-left">
+          <button id="quiz-back-btn" class="btn-outline">← 返回大廳</button>
+          <div class="quiz-meta">
+            <span id="quiz-title" class="quiz-title">第 1 回 聽力測驗</span>
+            <span id="quiz-mode-badge" class="mode-badge">練習模式</span>
+          </div>
+        </div>
+        <div class="quiz-top-right">
+          <label id="blind-mode-wrap" class="toggle-switch hidden" title="隱藏 Part 1/2 選項文字，模擬真實聽力考場">
+            <input type="checkbox" id="toggle-blind" />
+            <span>🎧 盲聽模式</span>
+          </label>
+          <div id="quiz-timer" class="timer-pill">⏱️ 00:00</div>
+          <button id="btn-nav-drawer" class="btn-outline">🔢 題號 (<span id="quiz-progress-text">1/100</span>)</button>
+          <button id="btn-submit-exam" class="btn-primary hidden">✅ 交卷批改</button>
+        </div>
+      </div>
+
+      <!-- Sticky Listening Audio Player -->
+      <div id="audio-bar" class="audio-bar hidden">
+        <audio id="quiz-audio" preload="metadata"></audio>
+        <div class="audio-controls">
+          <button id="audio-play" class="audio-btn play-btn" title="播放 / 暫停 (Space)">▶</button>
+          <button id="audio-rew" class="audio-btn" title="倒轉 5 秒">-5s</button>
+          <button id="audio-fwd" class="audio-btn" title="快進 5 秒">+5s</button>
+          <span id="audio-time" class="audio-time">00:00 / 00:00</span>
+          <input type="range" id="audio-seek" class="audio-seek" min="0" max="100" value="0" step="0.1" />
+          <select id="audio-speed" class="audio-speed" title="播放速度">
+            <option value="0.75">0.75x</option>
+            <option value="0.9">0.9x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+          <span id="audio-test-label" class="audio-test-label">第1回音檔</span>
+        </div>
+      </div>
+
+      <!-- Exam Result Banner (shown after submitting exam) -->
+      <div id="exam-result-banner" class="exam-result-banner hidden">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Quiz Content Area -->
+      <div id="quiz-content" class="quiz-content">
+        <!-- Dynamically rendered single card or split-pane group -->
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="quiz-bottombar">
+        <button id="btn-prev" class="btn-nav">← 上一題</button>
+        <div class="keyboard-hint">快捷鍵：A / B / C / D 作答 ・ ← / → 切換題目</div>
+        <button id="btn-next" class="btn-nav primary">下一題 →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Question Navigator Modal/Drawer -->
+  <div id="nav-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>📋 題號快速跳轉</h3>
+        <button id="close-nav-modal" class="close-btn">✕</button>
+      </div>
+      <div class="nav-legend">
+        <span><i class="dot current"></i> 目前</span>
+        <span><i class="dot answered"></i> 已答</span>
+        <span><i class="dot correct"></i> 答對</span>
+        <span><i class="dot wrong"></i> 答錯</span>
+        <span><i class="dot bookmarked"></i> 收藏</span>
+      </div>
+      <div id="nav-grid" class="nav-grid"></div>
+    </div>
+  </div>
+
+  <!-- Part Selector Modal -->
+  <div id="part-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel small">
+      <div class="modal-header">
+        <h3 id="part-modal-title">選擇測驗大題</h3>
+        <button id="close-part-modal" class="close-btn">✕</button>
+      </div>
+      <div id="part-modal-list" class="part-modal-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
